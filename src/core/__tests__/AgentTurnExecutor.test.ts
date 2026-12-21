@@ -301,14 +301,14 @@ describe('AgentTurnExecutor', () => {
   });
 
   // ─── Test 8: getFallbackModel returns null when no fallback available ────────
-  it('getFallbackModel returns gpt-4o-mini as universal fallback for unknown models', () => {
+  it('getFallbackModel returns gpt-6-luna as universal fallback for unknown models', () => {
     const deps = makeDeps();
     const executor = new AgentTurnExecutor(deps);
 
     // @ts-ignore
     const unknownFallback = executor['getFallbackModel']('some-unknown-model-xyz');
-    // Unknown models fall back to gpt-4o-mini per the current implementation
-    expect(unknownFallback).toBe('gpt-4o-mini');
+    // Unknown models fall back to gpt-6-luna per the current implementation
+    expect(unknownFallback).toBe('gpt-6-luna');
   });
 
   // ─── Test 9: createCallAbortController respects external abort signal ────────

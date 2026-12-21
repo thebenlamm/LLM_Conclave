@@ -1,7 +1,7 @@
 /**
  * TaskRouter - Routes subtasks to cheaper models for cost savings
  *
- * Uses a cheap model (default: gpt-4o-mini at ~$0.15/MTok) for
+ * Uses a low-cost OpenAI model by default for
  * subtasks like history summarization. On primary failure, attempts
  * exactly one secondary provider before throwing.
  *
@@ -9,6 +9,7 @@
  * Phase 13.1: secondary fallback + getLastSubstitution() (D-12, D-14)
  */
 
+import { DEFAULT_OPENAI_UTILITY_MODEL } from '../constants';
 import ProviderFactory from '../providers/ProviderFactory';
 import type { SummarizerFallbackInfo } from '../types/index.js';
 
@@ -22,10 +23,10 @@ export class TaskRouter {
 
   constructor(options?: { cheapModel?: string; enabled?: boolean; secondaryModel?: string }) {
     this.enabled = options?.enabled ?? true;
-    this.cheapModel = options?.cheapModel ?? 'gpt-4o-mini';
-    // Rule: if primary is a gpt* model, secondary is claude-haiku-4-5; else gpt-4o-mini.
+    this.cheapModel = options?.cheapModel ?? DEFAULT_OPENAI_UTILITY_MODEL;
+    // Rule: if primary is a gpt* model, secondary is claude-haiku-4-5; otherwise use the default OpenAI utility model.
     this.secondaryModel = options?.secondaryModel
-      ?? (this.cheapModel.startsWith('gpt') ? 'claude-haiku-4-5' : 'gpt-4o-mini');
+      ?? (this.cheapModel.startsWith('gpt') ? 'claude-haiku-4-5' : DEFAULT_OPENAI_UTILITY_MODEL);
 
     if (this.enabled) {
       try {

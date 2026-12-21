@@ -89,7 +89,7 @@ export class SpeakerSelector {
   /**
    * Creates an instance of SpeakerSelector.
    * @param {AgentInfo[]} agentInfos - List of agents participating in the conversation.
-   * @param {string} [selectorModel=DEFAULT_SELECTOR_MODEL] - The LLM model to use for selection (default: gpt-4o-mini).
+   * @param {string} [selectorModel=DEFAULT_SELECTOR_MODEL] - The LLM model to use for selection (default: gemini-2.5-flash).
    * @param {EventBus} [eventBus] - Optional event bus for emitting selection events.
    */
   constructor(

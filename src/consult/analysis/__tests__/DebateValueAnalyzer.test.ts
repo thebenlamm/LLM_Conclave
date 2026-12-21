@@ -1,3 +1,4 @@
+import ProviderFactory from '../../../providers/ProviderFactory';
 import LLMProvider from '../../../providers/LLMProvider';
 import { CostTracker } from '../../../core/CostTracker';
 import {
@@ -5,7 +6,7 @@ import {
   CrossExamArtifact,
   VerdictArtifact
 } from '../../../types/consult';
-import { DebateValueAnalyzer } from '../DebateValueAnalyzer';
+import { DebateValueAnalyzer, SemanticComparer } from '../DebateValueAnalyzer';
 
 class MockProvider extends LLMProvider {
   private responses: string[];
@@ -140,5 +141,32 @@ describe('DebateValueAnalyzer', () => {
     expect(analysis.agentAnalyses[0].changeMagnitude).toBe('minor');
     expect(analysis.agentAnalyses[0].influencedBy).toContain('pragmatist');
     expect(analysis.semanticComparisonCost).toBeGreaterThanOrEqual(0);
+  });
+});
+
+describe('SemanticComparer model selection', () => {
+  const originalModel = process.env.SEMANTIC_ANALYSIS_MODEL;
+
+  afterEach(() => {
+    jest.restoreAllMocks();
+    if (originalModel === undefined) delete process.env.SEMANTIC_ANALYSIS_MODEL;
+    else process.env.SEMANTIC_ANALYSIS_MODEL = originalModel;
+  });
+
+  it('uses GPT-6 Luna if no model is configured', () => {
+    delete process.env.SEMANTIC_ANALYSIS_MODEL;
+    const create = jest.spyOn(ProviderFactory, 'createProvider').mockReturnValue(new MockProvider([]));
+    new SemanticComparer(new CostTracker());
+    expect(create.mock.calls).toEqual([['gpt-6-luna']]);
+  });
+
+  it('tries the configured model first and falls back to Luna on initialization failure', () => {
+    process.env.SEMANTIC_ANALYSIS_MODEL = 'custom-model';
+    jest.spyOn(console, 'warn').mockImplementation(() => {});
+    const create = jest.spyOn(ProviderFactory, 'createProvider')
+      .mockImplementationOnce(() => { throw new Error('unavailable'); })
+      .mockReturnValueOnce(new MockProvider([]));
+    new SemanticComparer(new CostTracker());
+    expect(create.mock.calls).toEqual([['custom-model'], ['gpt-6-luna']]);
   });
 });
