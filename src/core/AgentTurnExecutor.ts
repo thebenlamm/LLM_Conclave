@@ -1,3 +1,4 @@
+import { DEFAULT_OPENAI_UTILITY_MODEL } from '../constants';
 import ProviderFactory from '../providers/ProviderFactory.js';
 import TokenCounter from '../utils/TokenCounter.js';
 import { ContextOptimizer } from '../utils/ContextOptimizer.js';
@@ -605,10 +606,10 @@ export default class AgentTurnExecutor {
   private getFallbackModel(currentModel: string): string | null {
     const model = currentModel.toLowerCase();
     if (model.includes('claude')) {
-      return 'gpt-4o-mini';
+      return DEFAULT_OPENAI_UTILITY_MODEL;
     }
     if (model.includes('gemini')) {
-      return 'gpt-4o-mini';
+      return DEFAULT_OPENAI_UTILITY_MODEL;
     }
     // OpenAI reasoning models (o1-*, o3-*) — match at word boundary to avoid date false positives
     if (/\bo[13]-/.test(model) || /\bo[13]$/.test(model)) {
@@ -618,7 +619,7 @@ export default class AgentTurnExecutor {
     if (model.includes('gpt') || model.includes('grok') || model.includes('mistral')) {
       return 'claude-sonnet-4-6';
     }
-    return 'gpt-4o-mini';
+    return DEFAULT_OPENAI_UTILITY_MODEL;
   }
 
   /**

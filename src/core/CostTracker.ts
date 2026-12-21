@@ -28,6 +28,7 @@ export class CostTracker {
   // - Mistral: https://mistral.ai/technology/#pricing
   private readonly pricing: ModelPricing = {
     // OpenAI
+    'gpt-6-luna': { input: 0.0001, output: 0.0005 }, // $0.10/$0.50 per 1M tokens
     'gpt-5.5': { input: 0.005, output: 0.03 },         // $5/$30 per 1M tokens
     'gpt-5.5-pro': { input: 0.005, output: 0.03 },     // same tier as gpt-5.5
     'gpt-5': { input: 0.00125, output: 0.01 },

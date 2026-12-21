@@ -89,7 +89,10 @@ export default class OpenAIProvider extends LLMProvider {
       const params: any = {
         model: this.modelName,
         messages: messageArray,
-        temperature: 0.7,
+        // Luna requires non-reasoning mode for Chat Completions function calls.
+        ...(this.modelName.toLowerCase() === 'gpt-6-luna'
+          ? { reasoning_effort: 'none' }
+          : { temperature: 0.7 }),
       };
 
       // Tools are passed as a top-level param (not in messages), preserving prefix stability.

@@ -53,7 +53,9 @@ Copy `.env.example` to `.env` and populate the keys for the providers you intend
 | `CONCLAVE_ANTHROPIC_CONTEXT_EDITING` | Optional | off | Set to `1` to enable Anthropic context editing in the Claude provider. |
 | `CONCLAVE_DISABLE_ROUTING` | Optional | off | Set to `1` or `true` to disable model routing in ConversationManager. |
 | `LLM_CONCLAVE_TPM_<PROVIDER>` | Optional | See below | Override the tokens-per-minute ceiling for a specific provider. Replace `<PROVIDER>` with the uppercase provider name: `OPENAI`, `ANTHROPIC`, `GOOGLE`, `XAI`, or `MISTRAL`. Example: `LLM_CONCLAVE_TPM_OPENAI=60000`. |
-| `SEMANTIC_ANALYSIS_MODEL` | Optional | `gpt-4o-mini` | Model used for semantic position comparison during consult analysis. |
+| `SEMANTIC_ANALYSIS_MODEL` | Optional | `gpt-6-luna` | Model used for semantic position comparison during consult analysis. |
+
+The built-in OpenAI defaults and fallbacks for subtasks, agent turns, iterative collaboration and semantic comparison use `gpt-6-luna`. If your configuration explicitly pins `gpt-4o-mini`, update that setting before [the January 14, 2027 API shutdown](https://developers.openai.com/api/docs/deprecations). Explicit model choices are not rewritten.
 
 **Default TPM ceilings** (used when no env var or config override is set):
 

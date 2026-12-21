@@ -182,7 +182,7 @@ Key parameters:
 | `rounds` | No | Max rounds, default `4` |
 | `min_rounds` | No | Minimum rounds before early consensus, default `2` |
 | `dynamic` | No | Enables LLM-driven speaker selection |
-| `selector_model` | No | Defaults to `gpt-4o-mini` |
+| `selector_model` | No | Defaults to `gemini-2.5-flash` |
 | `judge_model` | No | Overrides the judge model |
 | `timeout` | No | Seconds, default `0` for no timeout |
 | `format` | No | `markdown`, `json`, or `both` |

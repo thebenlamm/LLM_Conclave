@@ -9,6 +9,35 @@ import {
 } from './fixtures';
 
 describe('OpenAIProvider', () => {
+  describe('chat completion parameters', () => {
+    it('uses Luna with reasoning disabled and no temperature for function calling', async () => {
+      const provider = new OpenAIProvider('gpt-6-luna', 'test-only');
+      const create = jest.spyOn(provider.client.chat.completions, 'create').mockResolvedValue({
+        choices: [{ message: { content: null, tool_calls: [{
+          id: 'call_1', type: 'function', function: { name: 'lookup', arguments: '{"id":1}' },
+        }] } }],
+      } as any);
+      const tools = [{ type: 'function', function: { name: 'lookup' } }] as any;
+      await expect(provider.chat([simpleUserMessage], null, { tools })).resolves.toMatchObject({
+        tool_calls: [{ id: 'call_1', name: 'lookup', input: { id: 1 } }],
+      });
+      expect(create.mock.calls[0][0]).toMatchObject({
+        model: 'gpt-6-luna', reasoning_effort: 'none', tools, tool_choice: 'auto',
+      });
+      expect(create.mock.calls[0][0]).not.toHaveProperty('temperature');
+    });
+
+    it('preserves temperature and does not set reasoning effort for legacy models', async () => {
+      const provider = new OpenAIProvider('gpt-4o', 'test-only');
+      const create = jest.spyOn(provider.client.chat.completions, 'create').mockResolvedValue({
+        choices: [{ message: { content: 'ok' } }],
+      } as any);
+      await expect(provider.chat([simpleUserMessage])).resolves.toMatchObject({ text: 'ok' });
+      expect(create.mock.calls[0][0]).toMatchObject({ model: 'gpt-4o', temperature: 0.7 });
+      expect(create.mock.calls[0][0]).not.toHaveProperty('reasoning_effort');
+    });
+  });
+
   describe('convertMessagesToOpenAIFormat', () => {
     it('passes through simple user and assistant messages', () => {
       const result = OpenAIProvider.convertMessagesToOpenAIFormat([simpleUserMessage, simpleAssistantMessage]);

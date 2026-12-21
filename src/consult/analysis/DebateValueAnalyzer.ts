@@ -1,3 +1,4 @@
+import { DEFAULT_OPENAI_UTILITY_MODEL } from '../../constants';
 import ProviderFactory from '../../providers/ProviderFactory';
 import LLMProvider from '../../providers/LLMProvider';
 import { CostTracker } from '../../core/CostTracker';
@@ -30,13 +31,13 @@ export class SemanticComparer {
     if (provider) {
       this.provider = provider;
     } else {
-      // Allow configuration via environment variable, default to gpt-4o-mini
-      const model = process.env.SEMANTIC_ANALYSIS_MODEL || 'gpt-4o-mini';
+      // Allow configuration via environment variable, default to the OpenAI utility model
+      const model = process.env.SEMANTIC_ANALYSIS_MODEL || DEFAULT_OPENAI_UTILITY_MODEL;
       try {
         this.provider = ProviderFactory.createProvider(model);
       } catch (error) {
-        console.warn(`Failed to create provider for semantic analysis with model '${model}'. Falling back to 'gpt-4o-mini'.`, error);
-        this.provider = ProviderFactory.createProvider('gpt-4o-mini');
+        console.warn(`Failed to create provider for semantic analysis with model '${model}'. Falling back to '${DEFAULT_OPENAI_UTILITY_MODEL}'.`, error);
+        this.provider = ProviderFactory.createProvider(DEFAULT_OPENAI_UTILITY_MODEL);
       }
     }
     this.costTracker = costTracker;

@@ -1,3 +1,4 @@
+import { DEFAULT_OPENAI_UTILITY_MODEL } from '../constants';
 import { Agent } from '../types';
 import ToolRegistry from '../tools/ToolRegistry';
 import ProviderFactory from '../providers/ProviderFactory';
@@ -1083,11 +1084,11 @@ Synthesize the best result from this discussion:`;
    */
   private getFallbackModel(currentModel: string): string | null {
     const model = currentModel.toLowerCase();
-    if (model.includes('claude')) return 'gpt-4o-mini';
-    if (model.includes('gemini')) return 'gpt-4o-mini';
+    if (model.includes('claude')) return DEFAULT_OPENAI_UTILITY_MODEL;
+    if (model.includes('gemini')) return DEFAULT_OPENAI_UTILITY_MODEL;
     if (/\bo[13]-/.test(model) || /\bo[13]$/.test(model)) return 'claude-sonnet-4-5';
     if (model.includes('gpt') || model.includes('grok') || model.includes('mistral')) return 'claude-sonnet-4-5';
-    return 'gpt-4o-mini';
+    return DEFAULT_OPENAI_UTILITY_MODEL;
   }
 
   /**

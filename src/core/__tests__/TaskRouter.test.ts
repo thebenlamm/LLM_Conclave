@@ -1,4 +1,5 @@
 import { TaskRouter } from '../TaskRouter';
+import ProviderFactory from '../../providers/ProviderFactory';
 
 describe('TaskRouter', () => {
   describe('disabled router', () => {
@@ -29,12 +30,22 @@ describe('TaskRouter', () => {
   });
 
   describe('default configuration', () => {
-    it('should be enabled by default', () => {
-      // Note: this test may report inactive if no OpenAI key is configured,
-      // but the router should still be "enabled" in its config
-      const router = new TaskRouter();
-      // Can't assert isActive() since it depends on env, but construction should not throw
-      expect(router).toBeDefined();
+    afterEach(() => jest.restoreAllMocks());
+
+    it('routes by default to GPT-6 Luna', async () => {
+      const chat = jest.fn().mockResolvedValue({ text: 'summary' });
+      const create = jest.spyOn(ProviderFactory, 'createProvider').mockReturnValue({ chat });
+      await expect(new TaskRouter().route('summarize', 'input')).resolves.toBe('summary');
+      expect(create).toHaveBeenCalledWith('gpt-6-luna');
+    });
+
+    it('keeps a configured non-OpenAI primary and uses Luna as its fallback', async () => {
+      const create = jest.spyOn(ProviderFactory, 'createProvider')
+        .mockReturnValueOnce({ chat: jest.fn().mockRejectedValue(new Error('unavailable')) })
+        .mockReturnValueOnce({ chat: jest.fn().mockResolvedValue({ text: 'fallback' }) });
+      const router = new TaskRouter({ cheapModel: 'gemini-2.5-flash' });
+      await expect(router.route('summarize', 'input')).resolves.toBe('fallback');
+      expect(create.mock.calls).toEqual([['gemini-2.5-flash'], ['gpt-6-luna']]);
     });
   });
 
