@@ -51,7 +51,7 @@ import { normalizeAnalyticsProvider } from '../consult/analytics/providerVocab.j
 import { PersonaSystem } from '../config/PersonaSystem.js';
 import { FormatterFactory } from '../consult/formatting/FormatterFactory.js';
 import { OutputFormat } from '../types/consult.js';
-import { DEFAULT_SELECTOR_MODEL } from '../constants.js';
+import { DEFAULT_SELECTOR_MODEL, DEFAULT_SONNET_MODEL } from '../constants.js';
 import { ContextLoader, computeAllowedRoots, isPathWithinRoots } from '../consult/context/ContextLoader.js';
 import { DiscussionRunner } from './DiscussionRunner.js';
 import { PreflightChecker, PreflightError } from '../providers/PreflightChecker.js';
@@ -175,7 +175,7 @@ For domain-specific experts (health, legal, finance, etc.), create ~/.llm-concla
   "custom_personas": {
     "healthCoach": {
       "name": "Health Coach",
-      "model": "claude-sonnet-4-5",
+      "model": "claude-sonnet-4-6",
       "systemPrompt": "You are a certified health coach specializing in..."
     }
   },
@@ -196,11 +196,11 @@ Default if omitted: generic Primary/Validator/Reviewer agents.`,
 2. Inline JSON string (see schema below)
 
 REQUIRED FIELDS per agent:
-- "model": The LLM model name (e.g., "claude-sonnet-4-5", "gpt-4o")
+- "model": The LLM model name (e.g., "claude-sonnet-4-6", "gpt-4o")
 - "prompt" or "systemPrompt": The system prompt for the agent
 
 Example inline JSON:
-{"agents":{"Expert":{"model":"claude-sonnet-4-5","prompt":"You are a domain expert..."},"Reviewer":{"model":"gpt-4o","prompt":"You review and critique solutions..."}}}`,
+{"agents":{"Expert":{"model":"claude-sonnet-4-6","prompt":"You are a domain expert..."},"Reviewer":{"model":"gpt-4o","prompt":"You review and critique solutions..."}}}`,
         },
         rounds: {
           type: 'number',
@@ -224,7 +224,7 @@ Example inline JSON:
         },
         judge_model: {
           type: 'string',
-          description: 'Model for the judge (evaluates consensus, writes summary). Default: gemini-2.5-flash (1M context, cheapest). Options: gemini-2.5-flash, gemini-2.5-pro, claude-sonnet-4-5, gpt-4o.',
+          description: 'Model for the judge (evaluates consensus, writes summary). Default: gemini-2.5-flash (1M context, cheapest). Options: gemini-2.5-flash, gemini-2.5-pro, claude-sonnet-4-6, gpt-4o.',
         },
         timeout: {
           type: 'number',
@@ -562,7 +562,7 @@ async function handleConsult(args: {
 
     // Pre-flight: validate credentials + model names before spending any tokens.
     // Uses the resolved custom panel when provided, otherwise the hardcoded defaults.
-    const CONSULT_DEFAULT_MODELS = ['claude-sonnet-4-5', 'gpt-4o', 'gemini-2.5-pro'];
+    const CONSULT_DEFAULT_MODELS = [DEFAULT_SONNET_MODEL, 'gpt-4o', 'gemini-2.5-pro'];
     const consultAgentSpecs = agents
       ? agents.map(a => ({ name: a.name, model: a.model }))
       : CONSULT_DEFAULT_MODELS.map(m => ({ name: m, model: m }));

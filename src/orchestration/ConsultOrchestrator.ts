@@ -8,6 +8,7 @@
  * 4. Round 4: Verdict
  */
 
+import { DEFAULT_SONNET_MODEL } from '../constants';
 import ProviderFactory from '../providers/ProviderFactory';
 import { EventBus } from '../core/EventBus';
 import { ConsultStateMachine } from './ConsultStateMachine';
@@ -318,8 +319,8 @@ export default class ConsultOrchestrator {
     return [
       {
         name: 'Security Expert',
-        model: 'claude-sonnet-4-5',
-        provider: ProviderFactory.createProvider('claude-sonnet-4-5', { costTracker: this.costTracker }),
+        model: DEFAULT_SONNET_MODEL,
+        provider: ProviderFactory.createProvider(DEFAULT_SONNET_MODEL, { costTracker: this.costTracker }),
         systemPrompt: this.getSecurityExpertPrompt()
       },
       {
@@ -949,7 +950,7 @@ export default class ConsultOrchestrator {
       if (this.verbose) console.warn(`⚠️ Synthesis failed with ${this.judgeModel}: ${error.message}`);
 
       // Try fallback judge model (cross-provider to avoid correlated failures) (RESIL-02)
-      const fallbackModel = this.judgeModel.includes('gemini') ? 'claude-sonnet-4-5' :
+      const fallbackModel = this.judgeModel.includes('gemini') ? DEFAULT_SONNET_MODEL :
                              this.judgeModel.includes('claude') ? 'gemini-2.5-flash' :
                              'gemini-2.5-flash';
 
@@ -1090,7 +1091,7 @@ export default class ConsultOrchestrator {
       if (this.verbose) console.warn(`⚠️ Verdict generation failed with ${this.judgeModel}: ${error.message}`);
 
       // Try fallback judge model (cross-provider to avoid correlated failures) (RESIL-02)
-      const fallbackModel = this.judgeModel.includes('gemini') ? 'claude-sonnet-4-5' :
+      const fallbackModel = this.judgeModel.includes('gemini') ? DEFAULT_SONNET_MODEL :
                              this.judgeModel.includes('claude') ? 'gemini-2.5-flash' :
                              'gemini-2.5-flash';
 
@@ -1343,7 +1344,7 @@ export default class ConsultOrchestrator {
       if (this.verbose) console.warn(`⚠️ Cross-Exam Synthesis failed with ${this.judgeModel}: ${error.message}`);
 
       // Try fallback judge model (cross-provider to avoid correlated failures) (RESIL-02)
-      const fallbackModel = this.judgeModel.includes('gemini') ? 'claude-sonnet-4-5' :
+      const fallbackModel = this.judgeModel.includes('gemini') ? DEFAULT_SONNET_MODEL :
                              this.judgeModel.includes('claude') ? 'gemini-2.5-flash' :
                              'gemini-2.5-flash';
 

@@ -1,5 +1,6 @@
 import { Agent } from '../types';
 import ToolRegistry from '../tools/ToolRegistry';
+import { DEFAULT_SONNET_MODEL } from '../constants';
 import ProviderFactory from '../providers/ProviderFactory';
 import { EventBus } from '../core/EventBus';
 import { createChatOptions } from './chatOptionsHelper';
@@ -1085,8 +1086,8 @@ Synthesize the best result from this discussion:`;
     const model = currentModel.toLowerCase();
     if (model.includes('claude')) return 'gpt-4o-mini';
     if (model.includes('gemini')) return 'gpt-4o-mini';
-    if (/\bo[13]-/.test(model) || /\bo[13]$/.test(model)) return 'claude-sonnet-4-5';
-    if (model.includes('gpt') || model.includes('grok') || model.includes('mistral')) return 'claude-sonnet-4-5';
+    if (/\bo[13]-/.test(model) || /\bo[13]$/.test(model)) return DEFAULT_SONNET_MODEL;
+    if (model.includes('gpt') || model.includes('grok') || model.includes('mistral')) return DEFAULT_SONNET_MODEL;
     return 'gpt-4o-mini';
   }
 

@@ -1,3 +1,5 @@
+import { DEFAULT_SONNET_MODEL } from '../../constants';
+
 /**
  * Provider Health Tiers and Definitions
  *
@@ -19,7 +21,7 @@ export enum ProviderTier {
 }
 
 export const PROVIDER_TIER_MAP: Record<string, ProviderTier> = {
-  'claude-sonnet-4-5': ProviderTier.Tier1,
+  [DEFAULT_SONNET_MODEL]: ProviderTier.Tier1,
   'claude-opus-4-5': ProviderTier.Tier1,
   'gpt-4o': ProviderTier.Tier1,
   'gpt-4.1': ProviderTier.Tier1,
@@ -40,7 +42,7 @@ export const PROVIDER_TIER_MAP: Record<string, ProviderTier> = {
  */
 export const CHEAP_HEALTH_CHECK_MODEL: Record<string, string> = {
   // Claude family -> Use Haiku (cheapest)
-  'claude-sonnet-4-5': 'claude-haiku-4',
+  [DEFAULT_SONNET_MODEL]: 'claude-haiku-4-5-20251001',
   'claude-sonnet-3.5': 'claude-haiku-4',
   'claude-opus-4': 'claude-haiku-4',
   'claude-opus-4-5': 'claude-haiku-4',

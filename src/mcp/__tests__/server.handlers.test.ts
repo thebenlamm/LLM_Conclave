@@ -163,6 +163,7 @@ jest.mock('../../consult/context/ContextLoader.js', () => {
 });
 
 jest.mock('../../constants.js', () => ({
+  ...jest.requireActual('../../constants.js'),
   DEFAULT_SELECTOR_MODEL: 'gpt-4o-mini',
 }));
 
@@ -262,6 +263,22 @@ describe('MCP Server Handlers', () => {
       callToolHandler = mockSetRequestHandler.mock.calls.find(
         (call: any) => call[0] === 'CallToolRequestSchema'
       )?.[1];
+    });
+
+    it('preflights the active Sonnet model for the default consult panel', async () => {
+      const { PreflightChecker, PreflightError } = require('../../providers/PreflightChecker');
+      PreflightChecker.check.mockRejectedValueOnce(new PreflightError([]));
+
+      await callToolHandler({
+        params: { name: 'llm_conclave_consult', arguments: { question: 'Compare two options' } },
+      });
+
+      expect(PreflightChecker.check).toHaveBeenLastCalledWith([
+        { name: 'claude-sonnet-4-6', model: 'claude-sonnet-4-6' },
+        { name: 'gpt-4o', model: 'gpt-4o' },
+        { name: 'gemini-2.5-pro', model: 'gemini-2.5-pro' },
+        { name: 'Judge', model: 'gpt-4o' },
+      ]);
     });
 
     it('returns isError for unknown tool', async () => {

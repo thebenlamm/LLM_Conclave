@@ -31,7 +31,7 @@ describe('PersonaSystem', () => {
       const persona = PersonaSystem.getPersona('security');
       expect(persona).toBeDefined();
       expect(persona!.name).toBe('Security Expert');
-      expect(persona!.model).toBe('claude-sonnet-4-5');
+      expect(persona!.model).toBe('claude-sonnet-4-6');
       expect(persona!.provider).toBe('anthropic');
     });
 
@@ -259,7 +259,7 @@ describe('PersonaSystem', () => {
       const agents = PersonaSystem.personasToAgents(personas);
 
       expect(agents['Security Expert']).toBeDefined();
-      expect(agents['Security Expert'].model).toBe('claude-sonnet-4-5');
+      expect(agents['Security Expert'].model).toBe('claude-sonnet-4-6');
       expect(agents['Security Expert'].provider).toBe('anthropic');
       expect(agents['Security Expert'].systemPrompt).toContain('cybersecurity');
 
@@ -436,7 +436,7 @@ describe('PersonaSystem', () => {
 
       expect(agents).toHaveLength(2);
       expect(agents[0].name).toBe('Security Expert');
-      expect(agents[0].model).toBe('claude-sonnet-4-5');
+      expect(agents[0].model).toBe('claude-sonnet-4-6');
       expect(agents[0].provider).toBeDefined();
       expect(agents[0].provider.chat).toBeDefined();
       expect(agents[0].systemPrompt).toContain('PARTICIPATION RULES');

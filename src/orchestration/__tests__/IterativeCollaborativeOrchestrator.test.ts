@@ -184,17 +184,17 @@ describe('IterativeCollaborativeOrchestrator', () => {
     });
 
     it('should fall back GPT → claude-sonnet-4-5', () => {
-      expect((orchestrator as any).getFallbackModel('gpt-4o')).toBe('claude-sonnet-4-5');
-      expect((orchestrator as any).getFallbackModel('gpt-4o-mini')).toBe('claude-sonnet-4-5');
+      expect((orchestrator as any).getFallbackModel('gpt-4o')).toBe('claude-sonnet-4-6');
+      expect((orchestrator as any).getFallbackModel('gpt-4o-mini')).toBe('claude-sonnet-4-6');
     });
 
     it('should fall back Grok → claude-sonnet-4-5', () => {
-      expect((orchestrator as any).getFallbackModel('grok-beta')).toBe('claude-sonnet-4-5');
+      expect((orchestrator as any).getFallbackModel('grok-beta')).toBe('claude-sonnet-4-6');
     });
 
     it('should fall back reasoning models → claude-sonnet-4-5', () => {
-      expect((orchestrator as any).getFallbackModel('o1-preview')).toBe('claude-sonnet-4-5');
-      expect((orchestrator as any).getFallbackModel('o3-mini')).toBe('claude-sonnet-4-5');
+      expect((orchestrator as any).getFallbackModel('o1-preview')).toBe('claude-sonnet-4-6');
+      expect((orchestrator as any).getFallbackModel('o3-mini')).toBe('claude-sonnet-4-6');
     });
   });
 

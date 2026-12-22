@@ -1,7 +1,8 @@
 import { 
   ProviderTier, 
   PROVIDER_TIER_MAP, 
-  getProvidersInTier, 
+  getProvidersInTier,
+  getHealthCheckModelCandidates,
   getBackupProvider,
   ProviderHealthStatus,
   ProviderHealth
@@ -19,18 +20,25 @@ describe('ProviderTiers', () => {
   describe('PROVIDER_TIER_MAP', () => {
     it('should map providers to correct tiers', () => {
       expect(PROVIDER_TIER_MAP['gpt-4o']).toBe(ProviderTier.Tier1);
-      expect(PROVIDER_TIER_MAP['claude-sonnet-4-5']).toBe(ProviderTier.Tier1);
+      expect(PROVIDER_TIER_MAP['claude-sonnet-4-6']).toBe(ProviderTier.Tier1);
       expect(PROVIDER_TIER_MAP['gpt-4']).toBe(ProviderTier.Tier2);
       expect(PROVIDER_TIER_MAP['mistral-large-latest']).toBe(ProviderTier.Tier3);
       expect(PROVIDER_TIER_MAP['grok-3']).toBe(ProviderTier.Tier1);
     });
   });
 
+  it('uses an active Haiku probe and does not select retired Sonnet as a backup', () => {
+    expect(getHealthCheckModelCandidates('claude-sonnet-4-6')).toEqual([
+      'claude-haiku-4-5-20251001', 'claude-sonnet-4-6',
+    ]);
+    expect(getProvidersInTier(ProviderTier.Tier1)).not.toContain('claude-sonnet-4-5');
+  });
+
   describe('getProvidersInTier', () => {
     it('should return all providers in a given tier', () => {
       const tier1Providers = getProvidersInTier(ProviderTier.Tier1);
       expect(tier1Providers).toContain('gpt-4o');
-      expect(tier1Providers).toContain('claude-sonnet-4-5');
+      expect(tier1Providers).toContain('claude-sonnet-4-6');
       expect(tier1Providers).not.toContain('gpt-4');
     });
   });
@@ -54,7 +62,7 @@ describe('ProviderTiers', () => {
       healthStatus.clear();
       // Setup default healthy state for common providers
       setHealth('gpt-4o', ProviderHealthStatus.Healthy);
-      setHealth('claude-sonnet-4-5', ProviderHealthStatus.Healthy);
+      setHealth('claude-sonnet-4-6', ProviderHealthStatus.Healthy);
       setHealth('gemini-2.5-pro', ProviderHealthStatus.Healthy);
       
       setHealth('gpt-4', ProviderHealthStatus.Healthy);
@@ -74,7 +82,7 @@ describe('ProviderTiers', () => {
 
     it('should fallback to Tier 2 if no healthy Tier 1 backup exists', () => {
       // Make all Tier 1 unhealthy except primary (or even primary is checking backup)
-      setHealth('claude-sonnet-4-5', ProviderHealthStatus.Unhealthy);
+      setHealth('claude-sonnet-4-6', ProviderHealthStatus.Unhealthy);
       setHealth('gemini-2.5-pro', ProviderHealthStatus.Unhealthy);
       // Assume these are the only other Tier 1s for the test
       

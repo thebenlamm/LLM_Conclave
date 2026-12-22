@@ -1,3 +1,4 @@
+import { DEFAULT_SONNET_MODEL } from '../../constants';
 import { Agent } from '../../types';
 
 export interface CostEstimate {
@@ -9,7 +10,7 @@ export interface CostEstimate {
 
 export class CostEstimator {
   public static readonly PRICING = {
-    'claude-sonnet-4-5': { input: 0.003, output: 0.015 },
+    [DEFAULT_SONNET_MODEL]: { input: 0.003, output: 0.015 },
     'gpt-4o': { input: 0.0025, output: 0.01 },
     'gemini-2.5-pro': { input: 0.00125, output: 0.005 },
     // Defaults/Fallbacks
@@ -59,7 +60,7 @@ export class CostEstimator {
   public static getPrice(model: string): { input: number; output: number } {
     // Normalize model name if needed
     const normalized = model.toLowerCase();
-    if (normalized.includes('claude')) return this.getPricing('claude-sonnet-4-5');
+    if (normalized.includes('claude')) return this.getPricing(DEFAULT_SONNET_MODEL);
     if (normalized.includes('gpt-4o')) return this.getPricing('gpt-4o');
     if (normalized.includes('gemini')) return this.getPricing('gemini-2.5-pro');
     
