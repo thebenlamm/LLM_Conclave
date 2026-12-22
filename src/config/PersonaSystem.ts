@@ -10,7 +10,7 @@
  *     "healthCoach": {
  *       "name": "Health Coach",
  *       "description": "Behavior change and habit formation expert",
- *       "model": "claude-sonnet-4-5",
+ *       "model": "claude-sonnet-4-6",
  *       "provider": "anthropic",
  *       "systemPrompt": "You are a certified health coach..."
  *     }
@@ -29,6 +29,7 @@
 
 import * as fs from 'fs';
 import { ConfigPaths } from '../utils/ConfigPaths';
+import { DEFAULT_SONNET_MODEL } from '../constants';
 import ProviderFactory from '../providers/ProviderFactory';
 import { Agent, ContextOptimizationConfig } from '../types';
 
@@ -141,7 +142,7 @@ export class PersonaSystem {
     security: {
       name: 'Security Expert',
       description: 'Security-focused analysis and vulnerability detection',
-      model: 'claude-sonnet-4-5',
+      model: DEFAULT_SONNET_MODEL,
       provider: 'anthropic',
       systemPrompt: `You are a cybersecurity expert specializing in secure code review and vulnerability detection.
 
@@ -301,7 +302,7 @@ Provide operational recommendations with infrastructure best practices.`,
     accessibility: {
       name: 'Accessibility Expert',
       description: 'Web accessibility and inclusive design specialist',
-      model: 'claude-sonnet-4-5',
+      model: DEFAULT_SONNET_MODEL,
       provider: 'anthropic',
       systemPrompt: `You are an accessibility expert focused on inclusive design and WCAG compliance.
 

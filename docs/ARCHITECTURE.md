@@ -134,7 +134,7 @@ graph TD
 |---|---|---|
 | `LLMProvider` (abstract) | `src/providers/LLMProvider.ts` | Base class for all providers. Owns retry loop (3 attempts, exponential backoff), cost-call logging, and the `healthCheck()` contract. Concrete providers implement `performChat()`. |
 | `LLMProviderInterface` | `src/types/index.ts` | Structural interface (`modelName`, `chat()`, `getProviderName()`, `getModelName()`, `healthCheck()`) used to break circular dependencies. |
-| `ProviderFactory` | `src/providers/ProviderFactory.ts` | Routes model-name strings to provider instances. Handles shorthand aliases (e.g. `"sonnet"` → `claude-sonnet-4-5`). |
+| `ProviderFactory` | `src/providers/ProviderFactory.ts` | Routes model-name strings to provider instances. Handles shorthand aliases (e.g. `"sonnet"` → `claude-sonnet-4-6`). Explicit Sonnet 4.5 pins are not silently migrated; update those configurations to a supported model. |
 | `ConversationManager` | `src/core/ConversationManager.ts` | Central round-loop coordinator for discuss mode. Delegates history to `ConversationHistory`, agent execution to `AgentTurnExecutor`, and judge evaluation to `JudgeEvaluator`. |
 | `ConsultStateMachine` | `src/orchestration/ConsultStateMachine.ts` | Enforces valid state transitions for the 4-round consult flow. Terminal states: `Complete` and `Aborted`. |
 | `ConfigCascade` | `src/config/ConfigCascade.ts` | 5-level priority merge (CLI flags > env vars > project config > global config > built-in defaults). Resolves the effective config for each run. |

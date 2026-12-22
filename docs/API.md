@@ -95,9 +95,9 @@ Run a multi-agent discussion and return structured JSON. Accepts the same parame
   "confidence_cause": "...",
   "run_integrity_status": "OK",
   "rounds": { "completed": 3, "max": 4 },
-  "agents": [{ "name": "Security", "model": "claude-sonnet-4-5" }],
-  "realized_panel": [{ "agent": "Security", "actual_model": "claude-sonnet-4-5", "configured_model": "claude-sonnet-4-5", "substituted": false }],
-  "per_agent_positions": [{ "agent": "Security", "model": "claude-sonnet-4-5", "final_turn_excerpt": "...", "truncated": false }],
+  "agents": [{ "name": "Security", "model": "claude-sonnet-4-6" }],
+  "realized_panel": [{ "agent": "Security", "actual_model": "claude-sonnet-4-6", "configured_model": "claude-sonnet-4-6", "substituted": false }],
+  "per_agent_positions": [{ "agent": "Security", "model": "claude-sonnet-4-6", "final_turn_excerpt": "...", "truncated": false }],
   "key_decisions": ["..."],
   "action_items": ["..."],
   "dissent": ["..."],
@@ -119,7 +119,7 @@ When `show_turns: true`, the response additionally contains a `turns` array:
 ```json
 {
   "turns": [
-    { "round": 1, "role": "assistant", "speaker": "Security", "model": "claude-sonnet-4-5", "content": "...", "timestamp": "..." }
+    { "round": 1, "role": "assistant", "speaker": "Security", "model": "claude-sonnet-4-6", "content": "...", "timestamp": "..." }
   ]
 }
 ```
@@ -247,7 +247,7 @@ Free-form multi-agent discussion where agents debate and build on each other's i
 ```json
 {
   "agents": {
-    "Expert": { "model": "claude-sonnet-4-5", "prompt": "You are a domain expert..." },
+    "Expert": { "model": "claude-sonnet-4-6", "prompt": "You are a domain expert..." },
     "Reviewer": { "model": "gpt-4o", "prompt": "You review and critique solutions..." }
   }
 }

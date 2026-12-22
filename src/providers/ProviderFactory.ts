@@ -1,3 +1,4 @@
+import { DEFAULT_SONNET_MODEL } from '../constants';
 import OpenAIProvider from './OpenAIProvider';
 import ClaudeProvider from './ClaudeProvider';
 import GrokProvider from './GrokProvider';
@@ -23,7 +24,9 @@ export default class ProviderFactory {
 
     if (modelLower.includes('claude') || modelLower.includes('sonnet') ||
       modelLower.includes('opus') || modelLower.includes('haiku')) {
-      if (modelLower === 'sonnet' || modelLower === 'sonnet-4.5') return 'claude-sonnet-4-5';
+      if (modelLower === 'sonnet' || modelLower === 'sonnet-4.6') return DEFAULT_SONNET_MODEL;
+      // An explicit version pin must not silently select a different model.
+      if (modelLower === 'sonnet-4.5') return 'claude-sonnet-4-5';
       if (modelLower === 'opus' || modelLower === 'opus-4.5') return 'claude-opus-4-5';
       if (modelLower === 'haiku' || modelLower === 'haiku-4.5') return 'claude-haiku-4-5';
     }
@@ -47,16 +50,7 @@ export default class ProviderFactory {
     // Claude models
     if (modelLower.includes('claude') || modelLower.includes('sonnet') ||
       modelLower.includes('opus') || modelLower.includes('haiku')) {
-      // Map common shorthand to full model names
-      let fullModelName = modelIdentifier;
-      if (modelLower === 'sonnet' || modelLower === 'sonnet-4.5') {
-        fullModelName = 'claude-sonnet-4-5';
-      } else if (modelLower === 'opus' || modelLower === 'opus-4.5') {
-        fullModelName = 'claude-opus-4-5';
-      } else if (modelLower === 'haiku' || modelLower === 'haiku-4.5') {
-        fullModelName = 'claude-haiku-4-5';
-      }
-      return new ClaudeProvider(fullModelName, undefined, options, options?.costTracker);
+      return new ClaudeProvider(this.resolveModelName(modelIdentifier), undefined, options, options?.costTracker);
     }
 
     // Grok models
@@ -91,7 +85,7 @@ export default class ProviderFactory {
   static getSupportedModels(): string[] {
     return [
       'gpt-4.1, gpt-4.1-mini, gpt-4o, gpt-4-turbo, gpt-3.5-turbo (OpenAI)',
-      'claude-sonnet-4-5, claude-opus-4-5, claude-haiku-4-5, sonnet, opus, haiku (Anthropic)',
+      `${DEFAULT_SONNET_MODEL}, claude-opus-4-5, claude-haiku-4-5, sonnet, opus, haiku (Anthropic)`,
       'grok-3, grok-vision-3 (xAI)',
       'gemini-3-pro, gemini-2.5-pro, gemini-2.5-pro-exp, gemini-2.5-flash, gemini-2.0-flash, gemini-flash, gemini-pro (Google - Gemini 2.x/3.x)',
       'mistral-large-latest, mistral-small-latest, codestral-latest (Mistral AI)'

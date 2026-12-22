@@ -81,7 +81,7 @@ describe('ProviderFactory', () => {
 
     it('should expand "sonnet" shorthand to full model name', () => {
       const provider = ProviderFactory.createProvider('sonnet');
-      expect(ClaudeProvider).toHaveBeenCalledWith('claude-sonnet-4-5', undefined, undefined, undefined);
+      expect(ClaudeProvider).toHaveBeenCalledWith('claude-sonnet-4-6', undefined, undefined, undefined);
       expect(provider.type).toBe('claude');
     });
 
@@ -117,8 +117,20 @@ describe('ProviderFactory', () => {
 
     it('should be case insensitive for Claude models', () => {
       const provider = ProviderFactory.createProvider('SONNET');
-      expect(ClaudeProvider).toHaveBeenCalledWith('claude-sonnet-4-5', undefined, undefined, undefined);
+      expect(ClaudeProvider).toHaveBeenCalledWith('claude-sonnet-4-6', undefined, undefined, undefined);
       expect(provider.type).toBe('claude');
+    });
+
+    it.each([
+      ['sonnet', 'claude-sonnet-4-6'],
+      ['SONNET-4.6', 'claude-sonnet-4-6'],
+      ['sonnet-4.5', 'claude-sonnet-4-5'],
+      ['claude-sonnet-4-5-20250929', 'claude-sonnet-4-5-20250929'],
+      ['claude-sonnet-4-6', 'claude-sonnet-4-6'],
+    ])('resolves %s the same way for preflight and provider creation', (input, expected) => {
+      expect(ProviderFactory.resolveModelName(input)).toBe(expected);
+      ProviderFactory.createProvider(input);
+      expect(ClaudeProvider).toHaveBeenCalledWith(expected, undefined, undefined, undefined);
     });
 
     it('should pass contextEditing option to ClaudeProvider', () => {

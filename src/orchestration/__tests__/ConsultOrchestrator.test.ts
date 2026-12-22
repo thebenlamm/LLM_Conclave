@@ -234,6 +234,16 @@ describe('ConsultOrchestrator Story 1.2', () => {
     );
   });
 
+  it('constructs the default consult panel with active Sonnet', () => {
+    new ConsultOrchestrator();
+    expect(ProviderFactory.createProvider).toHaveBeenCalledWith(
+      'claude-sonnet-4-6', expect.objectContaining({ costTracker: expect.anything() })
+    );
+    expect(ProviderFactory.createProvider).not.toHaveBeenCalledWith(
+      'claude-sonnet-4-5', expect.anything()
+    );
+  });
+
   describe('Custom agents', () => {
     it('should use externally-provided agents instead of defaults', () => {
       const customAgents = [
